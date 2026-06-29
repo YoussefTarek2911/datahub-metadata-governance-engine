@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: metadata-ingestion-cronjob
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: metadata-ingestion
+              image: metadata-engine:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -m
+                - metadata_platform.cli
+                - ingest
+              env:
+                - name: PYTHONPATH
+                  value: /app/src

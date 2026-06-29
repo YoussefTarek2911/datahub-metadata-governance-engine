@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: metadata-engine-config
+data:
+  sources.yml: |
+    source:
+      type: csv
+      datasets_path: data/datasets.csv
+      schemas_path: data/schemas.csv
+
+    datahub:
+      gms_url: http://datahub-gms:8080
+      token: null
+
+    ingestion:
+      dry_run: true
+      env: DEV
+
+  governance_rules.yml: |
+    rules:
+      - name: "All datasets must have owners"
+        filter:
+          platform: postgres
+        conditions:
+          - property: hasOwner
+            expected: true
+        on_pass:
+          - action: add_tag
+            tag: "urn:li:tag:Compliant"
+        on_fail:
+          - action: add_tag
+            tag: "urn:li:tag:NeedsOwner"
+
+      - name: "All datasets must have descriptions"
+        filter:
+          platform: postgres
+        conditions:
+          - property: hasDescription
+            expected: true
+        on_pass:
+          - action: add_tag
+            tag: "urn:li:tag:HasDescription"
+        on_fail:
+          - action: add_tag
+            tag: "urn:li:tag:MissingDescription"

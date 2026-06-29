@@ -232,3 +232,22 @@ Completed:
 The current version uses a fake DataHub client for governance and dry-run logging for ingestion.
 
 A production version would connect to a live DataHub instance using the DataHub SDK or GraphQL API.
+
+## Kubernetes Bonus
+
+The project includes Kubernetes manifests under the k8s folder.
+
+Files:
+
+- k8s/configmap.yaml
+- k8s/ingestion-cronjob.yaml
+- k8s/governance-cronjob.yaml
+
+Apply manifests:
+
+kubectl apply -f k8s/configmap.yaml
+kubectl apply -f k8s/ingestion-cronjob.yaml
+kubectl apply -f k8s/governance-cronjob.yaml
+
+The ingestion CronJob runs every 6 hours.
+The governance CronJob runs every 6 hours, 30 minutes after ingestion.

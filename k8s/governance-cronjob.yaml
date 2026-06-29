@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: metadata-governance-cronjob
+spec:
+  schedule: "30 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: metadata-governance
+              image: metadata-engine:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -m
+                - metadata_platform.cli
+                - govern
+              env:
+                - name: PYTHONPATH
+                  value: /app/src

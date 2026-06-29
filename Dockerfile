@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+COPY configs/ ./configs/
+COPY data/ ./data/
+
+ENV PYTHONPATH=/app/src
+
+CMD ["python", "-m", "metadata_platform.cli", "--help"]

@@ -1,0 +1,5 @@
+platform,dataset_name,description,owner
+postgres,customers,Customer master data,urn:li:corpuser:youssef
+postgres,orders,Orders transaction table,urn:li:corpuser:youssef
+postgres,payments,,urn:li:corpuser:youssef
+postgres,products,Product catalog,

@@ -1,0 +1,11 @@
+dataset_name,field_name,field_type,field_description
+customers,customer_id,string,Unique customer identifier
+customers,name,string,Customer full name
+customers,email,string,Customer email address
+orders,order_id,string,Unique order identifier
+orders,customer_id,string,Customer identifier
+orders,amount,double,Order amount
+payments,payment_id,string,Unique payment identifier
+payments,order_id,string,Related order identifier
+products,product_id,string,Unique product identifier
+products,product_name,string,Product name

@@ -1,0 +1,12 @@
+source:
+  type: csv
+  datasets_path: data/datasets.csv
+  schemas_path: data/schemas.csv
+
+datahub:
+  gms_url: http://localhost:8080
+  token: null
+
+ingestion:
+  dry_run: true
+  env: DEV

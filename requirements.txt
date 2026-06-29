@@ -1,0 +1,6 @@
+acryl-datahub[datahub-rest]
+pydantic
+PyYAML
+typer
+pytest
+requests

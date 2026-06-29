@@ -1,0 +1,10 @@
+services:
+  metadata-engine:
+    build: .
+    environment:
+      DATAHUB_GMS_URL: http://host.docker.internal:8080
+      DRY_RUN: "true"
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/app/data
+    command: python -m metadata_platform.cli ingest

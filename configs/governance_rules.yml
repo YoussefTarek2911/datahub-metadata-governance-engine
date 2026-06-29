@@ -1,0 +1,26 @@
+rules:
+  - name: "All datasets must have owners"
+    filter:
+      platform: postgres
+    conditions:
+      - property: hasOwner
+        expected: true
+    on_pass:
+      - action: add_tag
+        tag: "urn:li:tag:Compliant"
+    on_fail:
+      - action: add_tag
+        tag: "urn:li:tag:NeedsOwner"
+
+  - name: "All datasets must have descriptions"
+    filter:
+      platform: postgres
+    conditions:
+      - property: hasDescription
+        expected: true
+    on_pass:
+      - action: add_tag
+        tag: "urn:li:tag:HasDescription"
+    on_fail:
+      - action: add_tag
+        tag: "urn:li:tag:MissingDescription"
